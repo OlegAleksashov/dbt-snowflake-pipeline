@@ -75,7 +75,34 @@ models:
               arguments:
                 values: ['Data Engineer', 'Data Analyst', 'Data Scientist']  
       - name: search_location
-        description: Location parameter the scraper searched under.              
+        description: Location parameter the scraper searched under.
+      - name: salary_min
+        description: >
+          Lower bound parsed from job_salary: the first number before the en dash, commas
+          stripped, scaled by a K (x1,000) or M (x1,000,000) suffix. In the currency and
+          period of the posting, not normalized. Null exactly when job_salary is null
+          (146,178 of 685,695 rows carry a salary). A B (billion) suffix is not parsed, so
+          4 rows ('£50M–£50B a year', '₹350M–₹2B a year') end up with salary_min > salary_max.
+      - name: salary_max
+        description: >
+          Upper bound parsed the same way from the last segment after the en dash; equals
+          salary_min when the posting gives a single value ('30 an hour'). See salary_min
+          for the 4 rows where the B suffix leaves it below salary_min.
+      - name: salary_avg
+        description: >
+          Midpoint of the range, (salary_min + salary_max) / 2; equals both bounds for a
+          single-value salary. Same currency and period as the posting, not normalized.
+          Null when either bound is null. Meaningless for the 4 B-suffix rows noted under
+          salary_min (e.g. '£50M–£50B a year' averages to ~25,000,025).
+      - name: salary_period
+        description: >
+          Pay period read off the end of job_salary ('a year' -> year, 'an hour' -> hour);
+          one of year, hour, month, day, week. Null when job_salary is null.
+      - name: salary_currency
+        description: >
+          Currency symbol before the first digit of job_salary as scraped (£, €, ₹, ...).
+          Postings with no marker are stamped 'USD' on purpose, so the column mixes symbols
+          with one ISO code. Null when job_salary is null.
 
   - name: stg_job_skill
     description: >

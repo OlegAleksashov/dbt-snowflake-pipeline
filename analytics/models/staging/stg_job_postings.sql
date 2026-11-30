@@ -36,5 +36,18 @@ SELECT
   SEARCH_TIME AS SEARCH_AT,
   SEARCH_DATE,
   SEARCH_TERM,
-  SEARCH_LOCATION
+  SEARCH_LOCATION,
+  -- lower bound: first segment of a range like '$90K–$120K a year'
+  {{ parse_salary('min') }} AS SALARY_MIN,
+  -- upper bound: same parse on the LAST segment, so a single value is its own range
+  {{ parse_salary('max') }} AS SALARY_MAX,
+  -- midpoint of the range; equals both bounds for a single-value salary
+  ({{ parse_salary('min') }} + {{ parse_salary('max') }} )/2 AS SALARY_AVG,
+  -- pay period, read off the end of the text: 'a year', 'an hour'
+  REGEXP_SUBSTR(job_salary, 'an? (year|hour|month|day|week)$', 1, 1, 'e', 1) AS SALARY_PERIOD,
+  -- currency marker; a salaried row with no marker is stamped USD on purpose
+  CASE
+    WHEN job_salary IS NOT NULL
+    THEN COALESCE(NULLIF(TRIM(REGEXP_SUBSTR(job_salary, '^[^0-9]+')), ''), 'USD')
+  END AS SALARY_CURRENCY
 FROM parsed
