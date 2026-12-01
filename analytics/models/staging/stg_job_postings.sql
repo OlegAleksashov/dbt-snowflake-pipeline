@@ -24,7 +24,7 @@ SELECT
   JOB_TITLE,
   TRIM(COMPANY_NAME) AS COMPANY_NAME,
   JOB_LOCATION,
-  TRIM(REGEXP_REPLACE(JOB_VIA, '^via\\s*', '', 1, 1, 'i')) AS JOB_VIA,
+  TRIM(REGEXP_REPLACE(JOB_VIA, '^via\\s*', '', 1, 1, 'i')) AS SOURCE_PLATFORM,
   JOB_POSTED_AT,
   JOB_SALARY,
   JOB_SCHEDULE_TYPE,
@@ -33,7 +33,7 @@ SELECT
   {% for keyword in extension_keywords -%}
   ARRAY_CONTAINS('{{ keyword }}'::VARIANT, JOB_EXTENSIONS) AS HAS_{{ slugify(keyword) }},
   {% endfor -%}
-  SEARCH_TIME AS SEARCH_AT,
+  SEARCH_TIME AS SEARCHED_AT,
   SEARCH_DATE,
   SEARCH_TERM,
   SEARCH_LOCATION,

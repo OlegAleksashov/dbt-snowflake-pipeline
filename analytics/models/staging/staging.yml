@@ -19,7 +19,7 @@ models:
         description: Employer name as scraped. 
       - name: job_location
         description: Posting location as scraped.
-      - name: job_via
+      - name: source_platform
         description: Posting platform as scraped ('via LinkedIn' — the prefix is the scraper's artifact).  
       - name: job_posted_at
         description: >
@@ -64,7 +64,7 @@ models:
         description: >
           True when job_extensions_raw contains 'Paid time off'. Null when the raw
           extensions are empty or not valid JSON (45 rows).
-      - name: search_at
+      - name: searched_at
         description: Scrape timestamp (search_time renamed); anchors the snapshot's updated_at.
       - name: search_date
         description: Scrape day; doubles as the incremental high-water mark in fct_job_postings.  
