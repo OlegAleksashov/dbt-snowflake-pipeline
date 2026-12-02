@@ -58,6 +58,7 @@ models:
       - name: company_name
         description: Employer, trimmed upstream; natural key into dim_company.
         data_tests:
+          - not_null
           - relationships:
               arguments:
                 to: ref('dim_company')
