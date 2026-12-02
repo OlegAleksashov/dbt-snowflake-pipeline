@@ -83,11 +83,15 @@ models:
           period of the posting, not normalized. Null exactly when job_salary is null
           (146,178 of 685,695 rows carry a salary). A B (billion) suffix is not parsed, so
           4 rows ('£50M–£50B a year', '₹350M–₹2B a year') end up with salary_min > salary_max.
+        data_tests:
+          - non_negative
       - name: salary_max
         description: >
           Upper bound parsed the same way from the last segment after the en dash; equals
           salary_min when the posting gives a single value ('30 an hour'). See salary_min
           for the 4 rows where the B suffix leaves it below salary_min.
+        data_tests:
+          - non_negative  
       - name: salary_avg
         description: >
           Midpoint of the range, (salary_min + salary_max) / 2; equals both bounds for a
