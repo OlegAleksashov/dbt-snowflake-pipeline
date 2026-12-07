@@ -1,15 +1,9 @@
-Welcome to your new dbt project!
+# analytics
 
-### Using the starter project
+The dbt project of this repo: staging, intermediate and mart models, a seed and an SCD2 snapshot on Snowflake.
 
-Try running the following commands:
-- dbt run
-- dbt test
+Setup, data model, tests and CI are documented in the [root README](../README.md). Run dbt from this directory:
 
-
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+```bash
+uv run dbt build
+```
