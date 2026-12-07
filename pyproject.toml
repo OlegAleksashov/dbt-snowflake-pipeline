@@ -1,7 +1,7 @@
 [project]
 name = "dbt-snowflake-pipeline"
 version = "0.1.0"
-description = "Add your description here"
+description = "ELT pipeline that loads job-postings data into Snowflake and models it with dbt"
 readme = "README.md"
 authors = [
     { name = "OlegAleksashov", email = "oleg.aleksashov@gmail.com" }
@@ -12,9 +12,6 @@ dependencies = [
     "snowflake-connector-python[pandas]>=3.12,<6",
     "pyyaml>=6.0",
 ]
-
-[project.scripts]
-dbt-snowflake-pipeline = "dbt_snowflake_pipeline:main"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
